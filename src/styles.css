@@ -477,3 +477,39 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 }
 @media (hover: none) { .fx-spot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fx-trails { display: none; } .fx-orb, .fx-rays i { animation: none !important; } }
+
+/* ================= DESEMPENHO: menos repintura, mais animação na GPU ================= */
+/* 1) vidro sem backdrop-filter: borrar o que está atrás de ~15 cards a cada frame era o maior gargalo */
+.glass { -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(150deg, rgba(40,100,230,.26), rgba(5,14,40,.84) 55%, rgba(25,80,220,.16)); }
+.nav.scrolled .nav-bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); background: rgba(2,8,24,.78); }
+
+/* 2) fundo: orbes já são degradês macios, o blur era redundante; isola a camada do resto da página */
+.fx { contain: layout paint style; }
+.fx-orb, .fx-orb.o1, .fx-orb.o2, .fx-orb.o3 { filter: none; }
+.fx-rays i { will-change: auto; }
+
+/* 3) contorno animado: antes repintava a cada frame (@property), agora só gira uma camada */
+.edge { background: none; filter: none; overflow: hidden; animation: none; animation-duration: 7s; }
+.edge::before { content: ""; position: absolute; inset: -100%; pointer-events: none;
+  background: conic-gradient(transparent 0 58%, rgba(40,212,255,.95) 80%, #1d63ff 92%, transparent);
+  animation: spin linear infinite; animation-duration: inherit; animation-delay: inherit; }
+
+/* 4) entrada do nome sem blur por letra e curvas neon sem filtro */
+@keyframes charIn { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
+.neon path { filter: none; stroke-width: 1.8; }
+
+/* 5) painel do hero: só 1 de cada 3 quadradinhos pisca */
+.glassgrid i:not(:nth-child(3n)) { animation: none; }
+.glassgrid { will-change: auto; }
+
+@media (max-width: 760px) {
+  .fx-rays i:nth-child(n+4), .fx-trails b:nth-child(n+5) { display: none; }
+  .fx-grid { display: none; }
+  .ring-glow { display: none; }
+}
+
+/* ================= CARROSSEL AUTOMÁTICO ================= */
+.recs-bar { height: 3px; margin: -.2rem .2rem 0; border-radius: 3px; overflow: hidden; background: rgba(80,150,255,.2); }
+.recs-bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); border-radius: 3px; transition: transform .5s ease-out;
+  background: linear-gradient(90deg, #1d63ff, #28d4ff); box-shadow: 0 0 10px rgba(40,150,255,.8); }
