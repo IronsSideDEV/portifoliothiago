@@ -1,8 +1,10 @@
 import { useRef, type PointerEvent } from "react";
 import type { Badge } from "../data";
+import { Ic } from "./Icons";
 import { SapLogo } from "./SapLogo";
 
-// Selo com tilt 3D, brilho que segue o mouse e detalhes no hover. Abre a credencial no Credly.
+// "Folhinha" da certificação: selo SAP, tilt 3D, brilho que segue o mouse e zoom no hover/toque.
+// Abre a credencial no Credly.
 export default function CertBadge({ b }: { b: Badge }) {
   const ref = useRef<HTMLDivElement>(null);
   const move = (e: PointerEvent) => {
@@ -20,7 +22,9 @@ export default function CertBadge({ b }: { b: Badge }) {
        aria-label={`${b.full}. ${b.date}${b.href ? ". Abrir credencial" : ""}`} onPointerMove={move} onPointerLeave={reset} onBlur={reset}>
       <div className="cert-3d" ref={ref}>
         <div className="cert-card">
-          {b.full.startsWith("SAP") && <SapLogo className="cert-logo" height={18} />}
+          {b.full.startsWith("SAP")
+            ? <SapLogo className="cert-logo" height={18} />
+            : <span className="cert-logo cert-ic"><Ic n="award" size={20} /></span>}
           <b>{b.code}</b>
           <span>{b.expired ? "Expired" : "Certified"}</span>
           <small>{b.sub}</small>

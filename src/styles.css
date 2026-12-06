@@ -525,3 +525,20 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   .strip li .si { padding: .7rem .6rem; }
 }
 @media (max-width: 760px) { .bento.top { grid-template-columns: 1fr; } }
+
+/* ================= FOLHINHAS DE VOLTA NA FAIXA (desktop e mobile) ================= */
+.strip { gap: 1.4rem; padding: 1.1rem 1.3rem; }
+.strip .certs { flex-wrap: nowrap; gap: 1rem; }
+.strip .cert { flex: 1 1 0; min-width: 0; max-width: 200px; }
+.cert-ic { display: grid; place-items: center; color: #123a8f; filter: none; }
+
+/* zoom também no celular: o toque (e o "hover" que fica após o toque) dá o zoom, sem o tilt 3D */
+@media (hover: none) {
+  .cert-3d { transform: scale(var(--sc, 1)) !important; }
+  .cert:active .cert-3d { --sc: 1.07; }
+}
+@media (max-width: 900px) {
+  .strip .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+  .strip .cert { max-width: none; }
+  .strip .cert:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .45rem); }
+}
