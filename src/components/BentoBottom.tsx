@@ -6,7 +6,7 @@ export default function BentoBottom() {
     <div className="bento bottom">
       <section id="experiencia" className="glass card b-exp" aria-labelledby="t-exp">
         <i className="edge" aria-hidden="true" style={{ animationDuration: "10s", animationDelay: "-3s" }} />
-        <h2 id="t-exp"><Ic n="briefcase" size={26} /> Experiência Profissional</h2>
+        <h2 id="t-exp"><Ic n="briefcase" size={26} /> <span>Experiência <span className="hl">Profissional</span></span></h2>
         <ol className="tl">{HOME_JOBS.map((j) => (
           <li key={j.role + j.org}><b>{j.role} <em>| {j.org}</em></b><small>{j.period}</small></li>
         ))}</ol>

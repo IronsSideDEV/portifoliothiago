@@ -25,9 +25,9 @@ export default function CertBadge({ b }: { b: Badge }) {
           {b.full.startsWith("SAP")
             ? <SapLogo className="cert-logo" height={18} />
             : <span className="cert-logo cert-ic"><Ic n="award" size={20} /></span>}
-          <b>{b.code}</b>
-          <span>{b.expired ? "Expired" : "Certified"}</span>
-          <small>{b.sub}</small>
+          <b><span className="dsk">{b.code}</span><span className="mob">{b.mcode ?? b.code}</span></b>
+          <span className="st">{b.expired ? "Expired" : "Certified"}</span>
+          <small><span className="dsk">{b.sub}</span><span className="mob">{b.msub ?? b.sub}</span></small>
           <i className="glare" />
         </div>
       </div>

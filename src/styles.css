@@ -84,7 +84,7 @@ h1 .blue { color: var(--blue2); }
   box-shadow: 0 10px 24px -8px rgba(0,0,0,.7); transition: box-shadow .3s, filter .3s; }
 .cert-card::before { content: "SAP"; position: absolute; top: 0; left: 0; padding: .2rem 1.3rem .2rem .6rem; font: 800 .8rem var(--head); font-style: italic; color: #fff; background: #0a5fe0; clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); }
 .cert-card b { font: 800 1.7rem var(--head); color: #123a8f; margin-top: .8rem; }
-.cert-card span { font-weight: 700; }
+.cert-card .st { font-weight: 700; }
 .cert-card small { font-size: .72rem; line-height: 1.2; color: #3a4f7e; }
 .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.95), rgba(255,255,255,0) 55%); mix-blend-mode: soft-light; }
 .cert:hover .glare, .cert:focus-visible .glare { opacity: 1; }
@@ -541,4 +541,106 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   .strip .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
   .strip .cert { max-width: none; }
   .strip .cert:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .45rem); }
+}
+
+/* =====================================================================
+   MOBILE (até 760px): visual igual ao da referência
+   Tudo escala com a largura da tela através de --u (1u = 1px numa tela de 393px).
+   ===================================================================== */
+.mob { display: none; }
+.li-f { display: none; }
+.hl { }
+@media (max-width: 760px) {
+  :root { --u: calc(min(100vw, 480px) / 393); }
+  .dsk { display: none !important; }
+  .mob { display: inline; }
+  .hl { color: var(--blue2); }
+
+  /* --- navbar: barra sempre em vidro, logo + nome, LinkedIn e hambúrguer simples --- */
+  .nav { top: calc(8 * var(--u)); margin-top: calc(10 * var(--u)); }
+  .nav-bar { gap: calc(10 * var(--u)); min-height: calc(37 * var(--u)); padding: calc(2 * var(--u)) calc(5 * var(--u)) calc(2 * var(--u)) calc(11 * var(--u)); border-radius: calc(20 * var(--u)); border-color: var(--line); background: rgba(3, 10, 30, .55); }
+  .brand { gap: calc(10 * var(--u)); }
+  .brand-logo { width: calc(42 * var(--u)); height: calc(21 * var(--u)); }
+  .brand-sep { display: block; height: calc(22 * var(--u)); }
+  .brand-name { font-size: calc(12.5 * var(--u)); }
+  .nav-right { gap: calc(6 * var(--u)); }
+  .nav-cta { width: calc(34 * var(--u)); height: calc(34 * var(--u)); padding: 0; justify-content: center; border: 0; background: none; box-shadow: none; }
+  .nav-cta:hover { transform: none; background: none; box-shadow: none; }
+  .nav-cta .t, .nav-cta svg:last-child, .nav-cta svg:first-child { display: none; }
+  .nav-cta .li-f { display: block; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .burger { width: calc(34 * var(--u)); height: calc(34 * var(--u)); gap: calc(5 * var(--u)); border: 0; background: none; border-radius: 10px; }
+  .burger i { width: calc(19 * var(--u)); height: calc(1.8 * var(--u)); }
+
+  /* --- topo: foto menor, nome, cargo, linha de luz, texto e botões lado a lado --- */
+  .hero { gap: 0; padding: calc(13 * var(--u)) 0 0; }
+  .ring { width: calc(143 * var(--u)); border-radius: 50%; box-shadow: 0 0 calc(28 * var(--u)) rgba(31, 107, 255, .5); }
+  .ring-core { inset: calc(3 * var(--u)); }
+  .ring img { width: calc(100% - 12 * var(--u)); height: calc(100% - 12 * var(--u)); }
+  .pill { margin-top: calc(12 * var(--u)); padding: calc(4 * var(--u)) calc(13 * var(--u)); font-size: calc(8.8 * var(--u)); letter-spacing: .2em; }
+  h1 { margin: calc(8 * var(--u)) 0 calc(2 * var(--u)); font-size: calc(33 * var(--u)); line-height: 1.08; }
+  .role { margin: 0; font-size: calc(13 * var(--u)); line-height: 1.35; color: #fff; }
+  .role::after { content: ""; display: block; width: calc(96 * var(--u)); height: 2px; margin: calc(10 * var(--u)) auto; border-radius: 2px; background: linear-gradient(90deg, transparent, #3b9bff, transparent); box-shadow: 0 0 10px rgba(59, 155, 255, .9); }
+  .lead { max-width: calc(290 * var(--u)); margin: 0 auto; font-size: calc(11.5 * var(--u)); line-height: 1.4; }
+  .cta { flex-wrap: nowrap; justify-content: center; gap: calc(12 * var(--u)); margin: calc(10 * var(--u)) 0 calc(11 * var(--u)); }
+  .cta .btn { flex: 0 0 auto; min-width: calc(124 * var(--u)); height: calc(32 * var(--u)); padding: 0 calc(14 * var(--u)); gap: calc(7 * var(--u)); font-size: max(10px, calc(9.8 * var(--u))); white-space: nowrap; }
+  .cta .btn svg { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+
+  /* --- faixa +8 anos | 4x SAP | atuação internacional --- */
+  .mini { display: grid; grid-template-columns: 1fr 1fr 1.22fr; gap: 0; width: 100%; margin: 0; padding: calc(8 * var(--u)) calc(4 * var(--u)); border: 1px solid var(--line); border-radius: calc(16 * var(--u));
+    background: linear-gradient(150deg, rgba(40, 100, 230, .26), rgba(5, 14, 40, .84) 55%, rgba(25, 80, 220, .16)); box-shadow: inset 0 1px 0 rgba(160, 200, 255, .3), inset 0 0 30px rgba(31, 107, 255, .08); }
+  .mini li { flex-direction: column; justify-content: center; gap: calc(5 * var(--u)); padding: 0 calc(4 * var(--u)); text-align: center; border-left: 1px solid var(--line); }
+  .mini li:first-child { border-left: 0; }
+  .mini .orb { width: auto; height: auto; border: 0; background: none; box-shadow: none; }
+  .mini .orb svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); filter: drop-shadow(0 0 6px rgba(30, 140, 255, .6)); }
+  .mini strong { font-size: calc(14 * var(--u)); line-height: 1.2; }
+  .mini li:last-child strong { font-size: calc(9.8 * var(--u)); padding-top: calc(3 * var(--u)); }
+  .mini small { display: block; font-size: max(9px, calc(8.6 * var(--u))); line-height: 1.2; }
+
+  /* --- certificações em destaque: cabeçalho + selos 2x2 --- */
+  .strip { gap: calc(10 * var(--u)); margin-top: calc(12 * var(--u)); padding: calc(13 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u)); border-radius: calc(18 * var(--u)); }
+  .strip-h { gap: calc(10 * var(--u)); }
+  .strip-h .orb { width: auto; height: auto; border: 0; background: none; box-shadow: none; }
+  .strip-h .orb svg { width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+  .strip-h strong { font-size: calc(11.8 * var(--u)); line-height: 1.2; }
+  .strip-h em { font-style: normal; color: var(--blue2); }
+  .strip .certs { grid-template-columns: 1fr 1fr; gap: calc(9 * var(--u)) calc(14 * var(--u)); }
+  .strip .cert:last-child:nth-child(odd) { width: calc(50% - 7 * var(--u)); }
+  .cert-card { gap: 0; min-height: calc(48 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); border-radius: calc(5 * var(--u)); clip-path: polygon(0 0, calc(100% - 11 * var(--u)) 0, 100% calc(11 * var(--u)), 100% 100%, 0 100%); }
+  .cert-logo { top: calc(4 * var(--u)); left: calc(5 * var(--u)); }
+  .cert-logo:not(.cert-ic) { width: calc(25 * var(--u)); height: calc(12.5 * var(--u)); }
+  .cert-ic svg { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+  .cert-card { background: linear-gradient(150deg, #f6f8fd, #d6deee 55%, #b5c4df); }
+  .cert-card b { margin-top: 0; font-size: calc(12.4 * var(--u)); line-height: 1.15; }
+  .cert-card small { margin-top: calc(1 * var(--u)); font-size: max(8.8px, calc(8.6 * var(--u))); line-height: 1.15; }
+  .cert-card .st { display: none; }
+  .cert.expired .cert-card .st { display: block; font-size: max(9.5px, calc(10 * var(--u))); font-weight: 500; line-height: 1.15; }
+  .cert.expired .cert-card small { display: none; }
+
+  /* --- especialidades (sem caixa) e formação acadêmica com marcador --- */
+  .b-skills { padding: 0 calc(4 * var(--u)); border: 0; background: none; box-shadow: none; }
+  .b-skills::before, .b-skills::after { display: none; }
+  .b-skills h2 { gap: calc(10 * var(--u)); margin-bottom: calc(10 * var(--u)); font-size: calc(12 * var(--u)); }
+  .b-skills h2 svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .chips { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: calc(9 * var(--u)) calc(5 * var(--u)); }
+  .chips li { min-width: calc(45 * var(--u)); padding: calc(2 * var(--u)) calc(8 * var(--u)); text-align: center; font-size: max(9px, calc(8.6 * var(--u))); line-height: 1.5; border-color: rgba(60, 130, 255, .8); background: rgba(5, 15, 42, .6); box-shadow: 0 0 8px rgba(31, 107, 255, .25); }
+  .b-edu { padding: calc(14 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); }
+  .card:not(.b-cta) h2 { font-size: calc(12.5 * var(--u)); }
+  .card:not(.b-cta) h2 svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .b-exp { padding: calc(14 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); }
+  .b-exp h2 { gap: calc(10 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .tl { gap: calc(10 * var(--u)); padding-left: calc(28 * var(--u)); }
+  .tl::before { left: calc(8 * var(--u)); }
+  .tl li::before { left: calc(-28 * var(--u) + 2 * var(--u)); width: calc(13 * var(--u)); height: calc(13 * var(--u)); top: .1em; }
+  .tl b { font-size: calc(11 * var(--u)); line-height: 1.35; }
+  .tl small { font-size: max(9px, calc(9 * var(--u))); }
+  .note { font-size: max(10px, calc(9.8 * var(--u))); line-height: 1.45; }
+  .menu-m { background: rgba(3, 10, 30, .97); }
+  .b-edu h2 { gap: calc(10 * var(--u)); margin-bottom: calc(8 * var(--u)); font-size: calc(12 * var(--u)); }
+  .b-edu h2 svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .edu { gap: calc(10 * var(--u)); }
+  .edu li { position: relative; display: block; padding-left: calc(28 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1.3; }
+  .edu li::before { content: ""; position: absolute; left: calc(8 * var(--u)); top: .15em; bottom: .15em; width: calc(1.6 * var(--u)); border-radius: 2px; background: var(--blue2); box-shadow: 0 0 6px var(--blue2); }
+  .edu b { display: block; margin-bottom: calc(2 * var(--u)); font-size: calc(10.4 * var(--u)); font-weight: 500; line-height: 1.35; }
+  .edu span, .edu small { display: inline; font-size: max(9px, calc(8.8 * var(--u))); }
+  .edu small::before { content: " • "; }
 }

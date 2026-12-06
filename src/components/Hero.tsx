@@ -39,7 +39,7 @@ export default function Hero() {
         <p className="lead rise" style={d("1s")}>Transformando processos fiscais e de suprimentos em operações mais seguras e eficientes através do SAP.</p>
         <div className="cta rise" style={d("1.1s")}>
           <button className="btn primary" onClick={cv.run} disabled={cv.busy}><Ic n="download" /> {cv.busy ? "Gerando CV…" : "Baixar CV"}</button>
-          <a className="btn outline" href="#contato" onClick={(e) => { e.preventDefault(); goTo("contato"); }}><Ic n="mail" /> Entrar em Contato</a>
+          <a className="btn outline" href="#contato" onClick={(e) => { e.preventDefault(); goTo("contato"); }}><Ic n="mail" /> <span className="dsk">Entrar em Contato</span><span className="mob">Entrar em contato</span></a>
         </div>
         <ul className="mini rise" style={d("1.25s")}>
           {HERO_STATS.map((s) => (

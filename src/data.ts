@@ -72,11 +72,12 @@ export const HERO_STATS = [
   { icon: "globe", value: "Atuação internacional", label: "América Latina e África" },
 ] as const;
 
-export type Badge = { code: string; sub: string; full: string; date: string; href?: string; expired?: boolean };
+// mcode/msub: textos mais curtos usados só no celular (como na referência)
+export type Badge = { code: string; sub: string; mcode?: string; msub?: string; full: string; date: string; href?: string; expired?: boolean };
 export const BADGES: Badge[] = [
   { code: "JOULE", sub: "Studio Developer", full: "SAP Certified - Joule Studio Developer", date: "Emitida em nov. 2026 · expira em nov. 2027", href: "https://www.credly.com/badges/655b0efd-b6dc-4ca7-82bd-77f5e63eabf9/linked_in_profile" },
-  { code: "S/4", sub: "Private Edition · Sourcing and Procurement", full: "SAP Certified - SAP S/4HANA Cloud Private Edition - Sourcing and Procurement", date: "Emitida em out. 2026 · expira em out. 2027", href: "https://www.credly.com/badges/0262069a-db96-4666-ae75-10858d6942f2/linked_in_profile" },
-  { code: "S/4", sub: "Public Edition · Implementation Consultant", full: "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition - Sourcing and Procurement", date: "Emitida em out. 2026 · expira em out. 2027", href: "https://www.credly.com/badges/e48d0945-3637-4e4b-ad1f-ac01e5c1375c/linked_in_profile" },
+  { code: "S/4", sub: "Private Edition · Sourcing and Procurement", mcode: "S/4HANA", msub: "Sourcing and Procurement", full: "SAP Certified - SAP S/4HANA Cloud Private Edition - Sourcing and Procurement", date: "Emitida em out. 2026 · expira em out. 2027", href: "https://www.credly.com/badges/0262069a-db96-4666-ae75-10858d6942f2/linked_in_profile" },
+  { code: "S/4", sub: "Public Edition · Implementation Consultant", mcode: "S/4HANA", msub: "Implementation Consultant", full: "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition - Sourcing and Procurement", date: "Emitida em out. 2026 · expira em out. 2027", href: "https://www.credly.com/badges/e48d0945-3637-4e4b-ad1f-ac01e5c1375c/linked_in_profile" },
   { code: "ASSOC", sub: "S/4HANA Sourcing and Procurement", full: "SAP Certified Associate - SAP S/4HANA Sourcing and Procurement", date: "Emitida em abr. 2024 · expirou em abr. 2025", href: "https://www.credly.com/badges/a5eb4f4b-633a-467b-9e42-0ad947698b36/linked_in_profile", expired: true },
   { code: "AGILE", sub: "3 certificações Certiprof", full: "SPOPC (Scrum Product Owner), ACPC (Agile Coach) e SFPC (Scrum Foundation), da Certiprof", date: "Emitidas entre 2020 e 2022" },
 ];

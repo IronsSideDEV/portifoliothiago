@@ -28,3 +28,15 @@ export function Ic({ n, size = 22, w = 1.7 }: { n: IconName; size?: number; w?: 
     </svg>
   );
 }
+
+// LinkedIn preenchido (usado só no celular, como na referência)
+export function LinkedinFill({ size = 22, className }: { size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="4" fill="#0a8bff" />
+      <circle cx="7.6" cy="7.7" r="1.35" fill="#fff" />
+      <rect x="6.6" y="10.1" width="2.1" height="7" fill="#fff" />
+      <path d="M10.6 10.1h2v1c.4-.7 1.2-1.2 2.3-1.2 2 0 2.9 1.2 2.9 3.4V17h-2.1v-3.3c0-1-.3-1.7-1.2-1.7s-1.7.6-1.7 1.8V17h-2.2z" fill="#fff" />
+    </svg>
+  );
+}

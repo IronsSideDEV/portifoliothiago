@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { SITE } from "../data";
 import { goTo, sectionEl } from "../nav";
-import { Ic } from "./Icons";
+import { Ic, LinkedinFill } from "./Icons";
 import { SapLogo } from "./SapLogo";
 
 const LINKS = [
@@ -70,7 +70,7 @@ export default function Navbar() {
 
         <div className="nav-right">
           <a className="nav-cta" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Conecte-se no LinkedIn">
-            <Ic n="linkedin" size={20} /><span className="t">Conecte-se</span><Ic n="right" size={16} />
+            <Ic n="linkedin" size={20} /><LinkedinFill className="li-f" size={22} /><span className="t">Conecte-se</span><Ic n="right" size={16} />
           </a>
           <button className={`burger${open ? " open" : ""}`} aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
             <i /><i /><i />
