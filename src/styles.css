@@ -395,8 +395,8 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 .strip-h strong { font: 600 1rem/1.25 var(--head); color: #fff; }
 .strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .strip li { border-left: 1px solid var(--line); }
-.strip li a { display: flex; flex-direction: column; align-items: flex-start; gap: .12rem; height: 100%; padding: .3rem 1.3rem; text-decoration: none; border-radius: 14px; transition: background .25s, transform .25s, box-shadow .25s; }
-.strip li a:hover, .strip li a:focus-visible { background: rgba(31,107,255,.2); transform: translateY(-2px); box-shadow: 0 0 22px rgba(31,107,255,.45); }
+.strip li .si { display: flex; flex-direction: column; align-items: flex-start; gap: .12rem; height: 100%; padding: .3rem 1.3rem; text-decoration: none; border-radius: 14px; transition: background .25s, transform .25s, box-shadow .25s; }
+.strip li .si:hover, .strip li .si:focus-visible { background: rgba(31,107,255,.2); transform: translateY(-2px); box-shadow: 0 0 22px rgba(31,107,255,.45); }
 .strip li svg { margin-bottom: .25rem; filter: drop-shadow(0 0 8px rgba(30,140,255,.6)); }
 .strip li b { font: 700 1.05rem var(--head); color: #fff; }
 .strip li span { font-size: .86rem; color: #dbe6ff; }
@@ -405,7 +405,7 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   .strip { grid-template-columns: 1fr; }
   .strip ul { grid-auto-flow: row; grid-auto-columns: auto; }
   .strip li { border-left: 0; border-top: 1px solid var(--line); }
-  .strip li a { padding: .7rem .4rem; }
+  .strip li .si { padding: .7rem .4rem; }
 }
 
 /* ================= AJUSTES: nome da navbar sem corte + zoom nas certificações ================= */
@@ -426,12 +426,11 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 /* zoom leve ao passar o mouse (cards de certificação e faixa em destaque) */
 .cert-3d { transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc, 1)); }
 .cert:hover .cert-3d, .cert:focus-visible .cert-3d { --sc: 1.07; }
-.strip li a { will-change: transform; }
-.strip li a:hover, .strip li a:focus-visible { transform: translateY(-2px) scale(1.06); }
-.strip li a:hover svg, .strip li a:focus-visible svg { filter: drop-shadow(0 0 12px rgba(60,180,255,.95)); }
+.strip li .si { will-change: transform; }
+.strip li .si:hover, .strip li .si:focus-visible { transform: translateY(-2px) scale(1.06); }
+.strip li .si:hover svg, .strip li .si:focus-visible svg { filter: drop-shadow(0 0 12px rgba(60,180,255,.95)); }
 
 /* ================= MOBILE: menos repetição nas certificações ================= */
-@media (max-width: 900px) { .strip { display: none; } }   /* os cards logo abaixo já mostram as mesmas certificações */
 @media (hover: none) { .cert-tip { display: none; } }      /* o nome completo repetia o texto do card */
 
 /* ================= FUNDO NOVO: feixes de luz, rastros, grade e holofote ================= */
@@ -513,3 +512,16 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 .recs-bar { height: 3px; margin: -.2rem .2rem 0; border-radius: 3px; overflow: hidden; background: rgba(80,150,255,.2); }
 .recs-bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); border-radius: 3px; transition: transform .5s ease-out;
   background: linear-gradient(90deg, #1d63ff, #28d4ff); box-shadow: 0 0 10px rgba(40,150,255,.8); }
+
+/* ================= CERTIFICAÇÕES: lista única na faixa ================= */
+.bento.top { grid-template-columns: 1.7fr 1fr; }
+.strip li .si { color: inherit; text-decoration: none; }
+.strip li .si.expired { filter: grayscale(.6); opacity: .75; }
+.strip li .si > svg:not([aria-label]) { color: var(--blue2); }
+@media (max-width: 900px) {
+  .strip ul { grid-template-columns: repeat(2, 1fr); }
+  .strip li { border-top: 1px solid var(--line); }
+  .strip li:nth-child(odd) { border-right: 1px solid var(--line); }
+  .strip li .si { padding: .7rem .6rem; }
+}
+@media (max-width: 760px) { .bento.top { grid-template-columns: 1fr; } }
