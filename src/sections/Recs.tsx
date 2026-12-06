@@ -24,11 +24,10 @@ function Rec({ r, onToggle }: { r: (typeof RECS)[number]; onToggle: (open: boole
 
 // Carrossel automático: avança sozinho e volta ao início no fim.
 // Pausa com mouse em cima, foco do teclado, card aberto ("Ler mais"), aba escondida,
-// seção fora da tela e logo após o usuário mexer. Há botão de pausa e respeita "reduzir movimento".
+// seção fora da tela e logo após o usuário mexer. Respeita "reduzir movimento".
 export default function Recs() {
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
-  const [playing, setPlaying] = useState(true);
   const f = useRef({ hover: false, focus: false, open: 0, seen: true, until: 0 });
 
   const stepOf = () => {
@@ -48,14 +47,14 @@ export default function Recs() {
   const manual = (dir: number) => { hold(); move(dir); };
 
   useEffect(() => {
-    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       const s = f.current;
       if (s.hover || s.focus || s.open > 0 || !s.seen || document.hidden || Date.now() < s.until) return;
       move(1);
     }, AUTO_MS);
     return () => window.clearInterval(id);
-  }, [playing]);
+  }, []);
 
   // só anda quando a seção está na tela + barra de progresso
   useEffect(() => {
@@ -76,7 +75,6 @@ export default function Recs() {
         <h2 className="plain-h">Recomendações</h2>
         <p>{RECS.length} recomendações recebidas no LinkedIn, de gestores, clientes e colegas de projeto.</p>
         <div className="arrows">
-          <button className="btn outline round" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pausar carrossel" : "Retomar carrossel"} aria-pressed={!playing}><Ic n={playing ? "pause" : "play"} /></button>
           <button className="btn outline round" onClick={() => manual(-1)} aria-label="Anterior"><Ic n="left" /></button>
           <button className="btn outline round" onClick={() => manual(1)} aria-label="Próxima"><Ic n="right" /></button>
         </div>
